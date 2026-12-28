@@ -18,17 +18,20 @@ local hs = require("hyprsplit") -- you might have to change this depending on wh
 
 ### Home-manager
 
-The following snippet of code tries to show how to bring the hyprsplit flake from the flake input.
+Add this repo to your flake inputs, but mark it as non-flake (as we don't expose a package):
 
 ```nix
 inputs = {
   nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-  hyprsplit.url = "github:shezdy/hyprsplit";
+  hyprsplitSrc = {
+    url = "github:shezdy/hyprsplit";
+    flake = false;
+  };
   ;
 }
 ```
 
-Then, use it in hyprland.
+Then, use it in hyprland:
 
 ```nix
 wayland.windowManager.hyprland = {
@@ -36,7 +39,7 @@ wayland.windowManager.hyprland = {
     # create a symlink to `.config/hypr/hyprsplit/init.lua`.
     "hyprsplit/init" = {
       autoLoad = false;
-      content = builtins.readFile "${hyprsplit.hyprsplitlua}/share/hyprsplit/init.lua";
+      content = builtins.readFile "${hyprsplitSrc}/init.lua";
     };
     # Finally, use it directly in Lua.
     "hyprload" = {
